@@ -3,6 +3,7 @@ from services.Kelola_Dosen import KelolaDosen
 from services.kelola_mahasiswa import KelolaMahasiswa
 from models.pengguna import Admin, Dosen, Mahasiswa
 from services.penyimpanan import PenyimpananJSON
+from tampilan_login import form_login, pesan_berhasil, pesan_gagal, menu_awal
 
 class SIAKAD:
     KELAS_PERAN = {"admin": Admin, "dosen": Dosen, "mahasiswa": Mahasiswa}
@@ -24,20 +25,20 @@ class SIAKAD:
 
     def jalankan(self):
         while True:
-            print("\n=== MINI SIAKAD ===")
-            print("1. Login")
-            print("0. Keluar")
-            pilihan = input("Pilih: ").strip()
-            if pilihan == "0":
-                break
-            if pilihan != "1":
-                print("Pilihan tidak valid.")
-                continue
-            user = self.login(input("Username: ").strip(), input("Password: "))
-            if user is None:
-                print("Username atau password salah.")
-                continue
-            self.jalankan_sesi(user)
+                menu_awal()
+                pilihan = input("Pilih: ").strip()
+                if pilihan == "0":
+                    break
+                if pilihan != "1":
+                    print("Pilihan tidak valid.")
+                    continue
+                username, password = form_login()
+                user = self.login(username, password)
+                if user is None:
+                    pesan_gagal()
+                    continue
+                pesan_berhasil(username)
+                self.jalankan_sesi(user)
 
     def jalankan_sesi(self, user):
             while True:
