@@ -19,6 +19,7 @@ class Admin(Pengguna):
     def tampilkan_menu(self):
         print("\n=== MENU ADMIN ===")
         print("1 Kelola Data Mahasiswa")
+        print("2. Kelola Data Dosen")
         print("0. Logout")
 
 class Dosen(Pengguna):

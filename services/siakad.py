@@ -1,3 +1,5 @@
+from services import Kelola_Dosen
+from services.Kelola_Dosen import KelolaDosen
 from services.kelola_mahasiswa import KelolaMahasiswa
 from models.pengguna import Admin, Dosen, Mahasiswa
 from services.penyimpanan import PenyimpananJSON
@@ -38,13 +40,15 @@ class SIAKAD:
             self.jalankan_sesi(user)
 
     def jalankan_sesi(self, user):
-        while True:
-            user.tampilkan_menu()
-            pilihan = input("Pilih: ").strip()
-            if pilihan == "0":
-                user.logout()
-                break
-            if isinstance(user, Admin)and pilihan == "1":
+            while True:
+              user.tampilkan_menu()
+              pilihan = input("Pilih: ").strip()
+              if pilihan == "0":
+                 user.logout()
+                 return
+              elif pilihan == "1" and isinstance(user, Admin):
                 KelolaMahasiswa(self.db).menu()
-            else:
+              elif pilihan == "2" and isinstance(user, Admin):
+                KelolaDosen(self.db).menu()
+              else:
                 print("Pilihan tidak valid.")
